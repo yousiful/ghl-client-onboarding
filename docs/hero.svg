@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1200 340" width="1200" height="340" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#141b33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd54a"/>
+      <stop offset="1" stop-color="#ffb300"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffd54a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="340" rx="22" fill="url(#bg)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">Onboard a new GoHighLevel client without the back and forth.</text>
+  <text x="600" y="78" text-anchor="middle" fill="#8f9bc4" font-size="16">One intake form, one checklist that shows what is blocked, one read-only audit before launch.</text>
+
+  <rect x="60" y="104" width="230" height="168" rx="16" fill="#1b2442" stroke="#2c3866" stroke-width="1.5"/>
+  <text x="175" y="136" text-anchor="middle" fill="#ffd54a" font-size="14" font-weight="700">1. INTAKE FORM</text>
+  <rect x="95" y="152" width="160" height="14" rx="4" fill="#2c3866"/>
+  <rect x="95" y="174" width="160" height="14" rx="4" fill="#2c3866"/>
+  <rect x="95" y="196" width="100" height="14" rx="4" fill="#2c3866"/>
+  <text x="175" y="240" text-anchor="middle" fill="#c9d1e8" font-size="15">Client fills it in</text>
+  <text x="175" y="260" text-anchor="middle" fill="#8f9bc4" font-size="13">Downloads intake.json</text>
+
+  <line x1="295" y1="188" x2="378" y2="188" stroke="#ffd54a" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="384" y="104" width="230" height="168" rx="16" fill="url(#gold)"/>
+  <text x="499" y="136" text-anchor="middle" fill="#0b1020" font-size="14" font-weight="700">2. CHECKLIST</text>
+  <text x="440" y="170" fill="#0b1020" font-size="14">[x] Calendar</text>
+  <text x="440" y="192" fill="#0b1020" font-size="14">[x] Pipeline</text>
+  <text x="440" y="214" fill="#7a1010" font-size="14" font-weight="700">[ ] A2P: blocked</text>
+  <text x="499" y="252" text-anchor="middle" fill="#0b1020" font-size="13">Missing EIN flagged for you</text>
+
+  <line x1="619" y1="188" x2="702" y2="188" stroke="#ffd54a" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="708" y="104" width="230" height="168" rx="16" fill="#1b2442" stroke="#2c3866" stroke-width="1.5"/>
+  <text x="823" y="136" text-anchor="middle" fill="#44cc77" font-size="14" font-weight="700">3. AUDIT</text>
+  <rect x="748" y="150" width="150" height="44" rx="22" fill="#1a3a26" stroke="#44cc77" stroke-width="2"/>
+  <text x="823" y="179" text-anchor="middle" fill="#44cc77" font-size="18" font-weight="800">Score: 92%</text>
+  <text x="823" y="224" text-anchor="middle" fill="#c9d1e8" font-size="15">Pass, warn, fail</text>
+  <text x="823" y="248" text-anchor="middle" fill="#8f9bc4" font-size="13">Read-only. Writes nothing.</text>
+
+  <rect x="60" y="288" width="1080" height="36" rx="8" fill="#0d1527"/>
+  <text x="600" y="312" text-anchor="middle" fill="#8f9bc4" font-size="14" font-family="Consolas, Menlo, monospace">python onboard.py all intake.json --location LOCATION_ID</text>
+</svg>

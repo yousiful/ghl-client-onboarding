@@ -1,0 +1,24 @@
+# Secrets
+.env
+config.json
+
+# Generated reports and real client intakes
+output/
+intake.json
+*.intake.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp

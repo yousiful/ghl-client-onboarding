@@ -1,0 +1,6 @@
+{
+  "old_brand_words": ["Old Agency Name", "Snapshot Template Co", "Your Company Here"],
+  "base_url": "https://services.leadconnectorhq.com",
+  "api_version": "2021-07-28",
+  "blank_value_warn_limit": 0
+}

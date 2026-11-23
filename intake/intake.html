@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client intake</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #141b33; --panel-2: #1b2442; --line: #2c3866;
+    --text: #e8ecf8; --muted: #8f9bc4; --gold: #ffd54a; --bad: #ff6b6b; --good: #44cc77;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f4f6fb; --panel: #ffffff; --panel-2: #eef1f8; --line: #cdd5ea;
+            --text: #16203a; --muted: #5b6788; --gold: #b07800; --bad: #c62828; --good: #1b7a45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  fieldset { border: 1px solid var(--line); background: var(--panel); border-radius: 14px;
+             padding: 18px 20px 8px; margin: 0 0 20px; }
+  legend { padding: 0 8px; font-weight: 700; color: var(--gold); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  input, select, textarea { width: 100%; margin-top: 5px; padding: 10px 12px; font: inherit;
+         color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .invalid { border-color: var(--bad); }
+  .err { display: none; color: var(--bad); font-size: 12.5px; font-weight: 400; margin-top: 3px; }
+  .invalid + .err { display: block; }
+  .req { color: var(--bad); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  button { font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 10px; border: 0; cursor: pointer; }
+  .primary { background: var(--gold); color: #0b1020; }
+  .secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+  #status { font-size: 14px; color: var(--good); min-height: 1.4em; }
+  #summary { color: var(--bad); font-size: 14px; margin: 12px 0 0; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>New client intake</h1>
+  <p class="lead">Fill this in once. We use it to set up your account, text-message registration, calendar, and ads.
+    Nothing is sent anywhere. When you finish, you download a file and send it back to us.</p>
+
+  <form id="intake" novalidate>
+
+    <fieldset>
+      <legend>Business</legend>
+      <div class="row">
+        <label>Business name <span class="req">*</span>
+          <input name="business_name" required autocomplete="organization" placeholder="Acme Fitness">
+          <span class="err">Required.</span></label>
+        <label>Legal name <span class="req">*</span>
+          <span class="hint">Exactly as on your tax paperwork.</span>
+          <input name="legal_name" required placeholder="Acme Fitness LLC">
+          <span class="err">Required.</span></label>
+      </div>
+      <div class="row">
+        <label>Website <span class="req">*</span>
+          <input name="website" type="url" required placeholder="https://acmefitness.example.com">
+          <span class="err">Enter a full web address starting with https://</span></label>
+        <label>Business phone <span class="req">*</span>
+          <input name="phone" type="tel" required autocomplete="tel" placeholder="(555) 010-0199">
+          <span class="err">Enter a phone number with at least 10 digits.</span></label>
+      </div>
+      <div class="row">
+        <label>Email <span class="req">*</span>
+          <input name="email" type="email" required autocomplete="email" placeholder="owner@acmefitness.example.com">
+          <span class="err">Enter a valid email.</span></label>
+        <label>Time zone <span class="req">*</span>
+          <select name="timezone" required>
+            <option value="">Choose one</option>
+            <option>America/New_York</option><option>America/Chicago</option>
+            <option>America/Denver</option><option>America/Phoenix</option>
+            <option>America/Los_Angeles</option><option>America/Anchorage</option>
+            <option>Pacific/Honolulu</option><option>Europe/London</option>
+            <option>Europe/Berlin</option><option>Australia/Sydney</option>
+          </select>
+          <span class="err">Pick a time zone.</span></label>
+      </div>
+      <label>Business address <span class="req">*</span>
+        <span class="hint">Street, city, state, zip. Must match your tax registration.</span>
+        <input name="address" required autocomplete="street-address" placeholder="123 Example Street, Springfield, XX 00000">
+        <span class="err">Required.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Offer and customer</legend>
+      <div class="row">
+        <label>What do you sell? <span class="req">*</span>
+          <input name="offer" required placeholder="12-week body transformation program">
+          <span class="err">Required.</span></label>
+        <label>Price <span class="req">*</span>
+          <input name="price" required placeholder="$497">
+          <span class="err">Required.</span></label>
+      </div>
+      <label>Ideal customer <span class="req">*</span>
+        <span class="hint">Who buys, and what problem do they have?</span>
+        <textarea name="ideal_customer" rows="3" required placeholder="Adults 30 to 50 who want to lose 20 pounds"></textarea>
+        <span class="err">Required.</span></label>
+      <label>Current monthly ad spend
+        <input name="ad_spend" placeholder="$1,500 per month, or none">
+        <span class="err"></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ad account access</legend>
+      <div class="row">
+        <label>Meta ad account id
+          <span class="hint">Looks like act_ followed by numbers. Found in Ads Manager.</span>
+          <input name="meta_ad_account_id" pattern="^(act_)?[0-9]{5,}$" placeholder="act_0000000000">
+          <span class="err">Use act_ followed by digits.</span></label>
+        <label>Facebook page id
+          <input name="meta_page_id" pattern="^[0-9]{5,}$" placeholder="0000000000">
+          <span class="err">Digits only.</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Brand</legend>
+      <div class="row">
+        <label>Brand colors
+          <span class="hint">Hex codes, separated by commas.</span>
+          <input name="brand_colors" placeholder="#0b1020, #ffd54a">
+          <span class="err"></span></label>
+        <label>Logo link
+          <span class="hint">A link to a PNG or SVG we can download.</span>
+          <input name="logo_url" type="url" placeholder="https://acmefitness.example.com/logo.png">
+          <span class="err">Enter a full web address starting with https://</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Calls</legend>
+      <label>Calendar availability <span class="req">*</span>
+        <span class="hint">Days and hours you can take calls, in your time zone.</span>
+        <input name="availability" required placeholder="Mon to Fri, 9am to 5pm">
+        <span class="err">Required.</span></label>
+      <div class="row">
+        <label>Call length <span class="req">*</span>
+          <select name="call_length_minutes" required>
+            <option value="">Choose one</option>
+            <option value="15">15 minutes</option><option value="30">30 minutes</option>
+            <option value="45">45 minutes</option><option value="60">60 minutes</option>
+          </select>
+          <span class="err">Pick a call length.</span></label>
+        <label>Who joins calls <span class="req">*</span>
+          <input name="call_attendees" required placeholder="Jane Example, Sam Sample">
+          <span class="err">Required.</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Text message registration (A2P / 10DLC)</legend>
+      <div class="row">
+        <label>EIN
+          <span class="hint">Your 9-digit tax id. Required for US text messaging.</span>
+          <input name="ein" pattern="^[0-9]{2}-?[0-9]{7}$" placeholder="00-0000000">
+          <span class="err">Use the format 00-0000000.</span></label>
+        <label>Business type
+          <select name="business_type">
+            <option value="">Choose one</option>
+            <option>Sole proprietor</option><option>LLC</option><option>Corporation</option>
+            <option>Partnership</option><option>Non-profit</option>
+          </select>
+          <span class="err"></span></label>
+      </div>
+      <div class="row">
+        <label>Terms of service link
+          <input name="terms_url" type="url" placeholder="https://acmefitness.example.com/terms">
+          <span class="err">Enter a full web address starting with https://</span></label>
+        <label>Privacy policy link
+          <input name="privacy_url" type="url" placeholder="https://acmefitness.example.com/privacy">
+          <span class="err">Enter a full web address starting with https://</span></label>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Validate and download intake.json</button>
+      <button type="button" class="secondary" id="copy">Copy to clipboard</button>
+      <span id="status" role="status"></span>
+    </div>
+    <p id="summary" role="alert"></p>
+    <p class="note">Fields marked * are required. Leave the A2P fields blank if you do not have them yet.
+      We will mark those steps as blocked until you send them.</p>
+  </form>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById("intake");
+  var statusEl = document.getElementById("status");
+  var summary = document.getElementById("summary");
+
+  function fields() { return Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")); }
+
+  function check(el) {
+    var v = el.value.trim(), ok = true;
+    if (el.required && !v) ok = false;
+    if (ok && v && el.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (ok && v && el.type === "url") ok = /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v);
+    if (ok && v && el.type === "tel") ok = v.replace(/\D/g, "").length >= 10;
+    if (ok && v && el.pattern) ok = new RegExp(el.pattern).test(v);
+    el.classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  function collect() {
+    var data = {};
+    fields().forEach(function (el) { data[el.name] = el.value.trim(); });
+    return data;
+  }
+
+  function validate() {
+    var bad = fields().filter(function (el) { return !check(el); });
+    summary.textContent = bad.length ? "Fix " + bad.length + " field" + (bad.length > 1 ? "s" : "") + " marked in red." : "";
+    if (bad.length) bad[0].focus();
+    return bad.length === 0;
+  }
+
+  fields().forEach(function (el) {
+    el.addEventListener("blur", function () { check(el); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    statusEl.textContent = "";
+    if (!validate()) return;
+    var text = JSON.stringify(collect(), null, 2) + "\n";
+    var blob = new Blob([text], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "intake.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    statusEl.textContent = "Downloaded intake.json. Send it back to us.";
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    statusEl.textContent = "";
+    if (!validate()) return;
+    var text = JSON.stringify(collect(), null, 2) + "\n";
+    function done() { statusEl.textContent = "Copied to clipboard."; }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (err) { statusEl.textContent = "Copy failed. Use the download button."; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
