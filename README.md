@@ -209,6 +209,7 @@ We set up GoHighLevel sub-accounts end-to-end: A2P registration, calendars, pipe
 
 ## More free tools from us
 
+- **[Kenji Free Websites](https://github.com/yousiful/kenji-free-websites)**: build free sites for local businesses with no website and earn monthly as a Kenji affiliate. Guide in 7 languages.
 - **[Kenji Clip Engine](https://github.com/yousiful/kenji-clip-engine)**: turn any YouTube video into captioned vertical clips and post them everywhere through Kenji.
 - **[No-Website Finder](https://github.com/yousiful/no-website-finder)**: find local businesses on Google Maps with no website and push them into Kenji to pitch.
 - **[Meta Ads Kill Switch](https://github.com/yousiful/meta-ads-kill-switch)**: auto-pause any ad, ad set, or campaign that hits your spend threshold with zero results.
